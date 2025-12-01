@@ -10,22 +10,19 @@ export default function GestaoEstoque() {
     const [quantidade, setQuantidade] = useState(0);
     const [dataMov, setDataMov] = useState("");
     const [mensagem, setMensagem] = useState("");
+    const [movimentacoes, setMovimentacoes] = useState([]); // 🔥 NOVO
 
     const token = localStorage.getItem("access");
 
+    // Buscar produtos
     useEffect(() => {
-        if (!token) {
-            console.log("Nenhum token encontrado, não buscar produtos.");
-            return;
-        }
+        if (!token) return;
 
         const fetchProdutos = async () => {
             try {
                 const response = await axios.get(
                     "http://127.0.0.1:8000/api/produtos/",
-                    {
-                        headers: { Authorization: `Bearer ${token}` },
-                    }
+                    { headers: { Authorization: `Bearer ${token}` } }
                 );
                 setProdutos(response.data);
             } catch (error) {
@@ -34,7 +31,24 @@ export default function GestaoEstoque() {
         };
 
         fetchProdutos();
-    }, [token]); // 🔥 Corrigido
+    }, [token]);
+
+    // 🔥 NOVO — Buscar histórico de movimentações
+    const fetchMovimentacoes = async () => {
+        try {
+            const response = await axios.get(
+                "http://127.0.0.1:8000/api/movimentacoes/",
+                { headers: { Authorization: `Bearer ${token}` } }
+            );
+            setMovimentacoes(response.data);
+        } catch (error) {
+            console.log("Erro ao buscar movimentações", error);
+        }
+    };
+
+    useEffect(() => {
+        if (token) fetchMovimentacoes();
+    }, [token]);
 
     const enviarMovimentacao = async () => {
         if (!produtoSelecionado) return setMensagem("Selecione um produto.");
@@ -54,12 +68,10 @@ export default function GestaoEstoque() {
             novoEstoque -= Number(quantidade);
 
             if (novoEstoque < produto.estoque_minimo) {
-                alert(
-                    `⚠ Estoque abaixo do mínimo! 
-                    
+                alert(`⚠ Estoque abaixo do mínimo!
+
 Estoque mínimo: ${produto.estoque_minimo}
-Estoque após saída: ${novoEstoque}`
-                );
+Estoque após saída: ${novoEstoque}`);
             }
 
             if (novoEstoque < 0) {
@@ -77,9 +89,7 @@ Estoque após saída: ${novoEstoque}`
                     quantidade,
                     data_movimentacao: dataMov,
                 },
-                {
-                    headers: { Authorization: `Bearer ${token}` },
-                }
+                { headers: { Authorization: `Bearer ${token}` } }
             );
 
             // Atualizar estoque
@@ -91,15 +101,15 @@ Estoque após saída: ${novoEstoque}`
                     estoque_atual: novoEstoque,
                     estoque_minimo: produto.estoque_minimo,
                 },
-                {
-                    headers: { Authorization: `Bearer ${token}` },
-                }
+                { headers: { Authorization: `Bearer ${token}` } }
             );
 
             setMensagem("Movimentação registrada com sucesso!");
             setProdutoSelecionado(null);
             setQuantidade(0);
             setDataMov("");
+
+            fetchMovimentacoes(); // 🔥 Atualiza tabela após registrar
 
         } catch (error) {
             console.log("Erro ao registrar movimentação:", error);
@@ -157,6 +167,39 @@ Estoque após saída: ${novoEstoque}`
                 <button className="btn-confirmar" onClick={enviarMovimentacao}>
                     Confirmar
                 </button>
+
+                {/* 🔥 TABELA DE HISTÓRICO */}
+                <h3>Histórico de Movimentações</h3>
+
+                {movimentacoes.length === 0 ? (
+                    <p>Nenhuma movimentação registrada.</p>
+                ) : (
+                    <table className="tabela-historico">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Produto</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Data</th>
+                                <th>Usuário</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {movimentacoes.map((m) => (
+                                <tr key={m.id}>
+                                    <td>{m.id}</td>
+                                    <td>{m.produto_nome}</td>
+                                    <td>{m.tipo}</td>
+                                    <td>{m.quantidade}</td>
+                                    <td>{new Date(m.data_movimentacao).toLocaleString("pt-BR")}</td>
+                                    <td>{m.usuario_nome || "—"}</td>
+                                </tr>
+                            ))}
+                        </tbody>
+
+                    </table>
+                )}
             </div>
         </div>
     );

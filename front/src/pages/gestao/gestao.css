@@ -48,3 +48,22 @@ select, input {
     font-size: 14px;
     text-align: center;
 }
+
+
+.tabela-historico {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabela-historico th,
+.tabela-historico td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+}
+
+.tabela-historico th {
+    background-color: #f5f5f5;
+    font-weight: bold;
+}
