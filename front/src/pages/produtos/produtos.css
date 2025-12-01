@@ -1,0 +1,119 @@
+/* ========================= */
+/*        CONTAINER          */
+/* ========================= */
+
+.container_home {
+    padding: 30px;
+}
+
+.lista {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+    margin-bottom: 25px;
+}
+
+.title h3 {
+    margin: 0;
+    color: #333;
+    text-align: center;
+}
+
+/* ========================= */
+/*        TABELA             */
+/* ========================= */
+
+.tabela-gestores {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+.tabela-gestores thead {
+    background: #004aad;
+    color: white;
+}
+
+.tabela-gestores th,
+.tabela-gestores td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: center;
+    font-size: 15px;
+}
+
+.tabela-gestores tr:hover {
+    background: #f3f7ff;
+}
+
+/* ========================= */
+/*        ÍCONES LISTA       */
+/* ========================= */
+
+.edit,
+.delete {
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.2s;
+    margin-right: 10px;
+}
+
+.edit:hover {
+    color: #004aad;
+    transform: scale(1.1);
+}
+
+.delete:hover {
+    color: red;
+    transform: scale(1.1);
+}
+
+/* ========================= */
+/*     FOOTER DA TABELA      */
+/* ========================= */
+
+.footer_table {
+    width: 100%;
+    background: #ffffff;
+    padding: 15px 25px;
+    border-radius: 12px;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer_table input {
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #f8f9fb;
+    font-size: 15px;
+    width: 250px;
+}
+
+.btn1 .adicionar {
+    background: #004aad;
+    color: white;
+    font-size: 20px;
+    padding: 10px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn1 .adicionar:hover {
+    transform: scale(1.1);
+}
+
+.procurar {
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.procurar:hover {
+    transform: scale(1.15);
+    color: #004aad;
+}

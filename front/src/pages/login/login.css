@@ -1,0 +1,80 @@
+/* Centraliza tudo no centro da tela */
+.login-wrapper {
+    width: 100%;
+    height: 100vh;
+    background: #eef2f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Caixa do login */
+.login-box {
+    width: 350px;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+/* Ícone grande */
+.login-icon {
+    margin-bottom: 10px;
+}
+
+/* Título */
+.login-box h2 {
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* Campo de input */
+.input-field {
+    display: flex;
+    align-items: center;
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 15px;
+}
+
+.input-field .icon {
+    margin-right: 10px;
+    color: #555;
+    font-size: 18px;
+}
+
+.input-field input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 16px;
+}
+
+/* Botão */
+.login-button {
+    width: 100%;
+    padding: 12px;
+    background: #004aad;
+    color: white;
+    font-size: 17px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: 0.2s ease;
+}
+
+.login-button:hover {
+    background: #003b8a;
+}
+
+/* Mensagem de erro */
+.erro {
+    margin-top: 12px;
+    color: red;
+    font-size: 15px;
+}

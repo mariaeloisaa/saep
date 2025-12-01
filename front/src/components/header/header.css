@@ -1,0 +1,22 @@
+.header-container {
+    padding: 15px 30px;
+    background: #004aad;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+}
+
+.header-right {
+    display: flex;
+    gap: 20px;
+}
+
+.header-icon {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.header-icon:hover {
+    transform: scale(1.15);
+}

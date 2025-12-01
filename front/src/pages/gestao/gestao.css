@@ -1,0 +1,50 @@
+.gestao-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.gestao-container h2 {
+    text-align: center;
+    color: #004aad;
+    margin-bottom: 10px;
+}
+
+label {
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+select, input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+.btn-confirmar {
+    margin-top: 15px;
+    background: #004aad;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-weight: 600;
+}
+
+.btn-confirmar:hover {
+    background: #003a8c;
+}
+
+.mensagem {
+    color: red;
+    font-size: 14px;
+    text-align: center;
+}
